@@ -29,7 +29,12 @@ public class MappingService {
     private final MappingIssueRepository mappingIssueRepository;
     private final SapObjectRepository sapObjectRepository;
 
-    public MappingService(CsvService csvService, ObjectMappingRepository objectMappingRepository, DmsObjectRepository dmsObjectRepository, MappingIssueRepository mappingIssueRepository, SapObjectRepository sapObjectRepository) {
+    public MappingService(
+            CsvService csvService,
+            ObjectMappingRepository objectMappingRepository,
+            DmsObjectRepository dmsObjectRepository,
+            MappingIssueRepository mappingIssueRepository,
+            SapObjectRepository sapObjectRepository) {
         this.csvService = csvService;
         this.objectMappingRepository = objectMappingRepository;
         this.dmsObjectRepository = dmsObjectRepository;
@@ -53,7 +58,7 @@ public class MappingService {
         List<ObjectMapping> mappings = new ArrayList<>();
         List<MappingIssue> issues = new ArrayList<>();
 
-        Set<String> mappedSapCodes  = new HashSet<>();
+        Set<String> mappedSapCodes = new HashSet<>();
 
         sapObjects.forEach(sapObject -> sapCodes.add(sapObject.getSapCode()));
 
@@ -96,11 +101,11 @@ public class MappingService {
                 continue;
             }
             mappings.add(new ObjectMapping(entry.getKey(), entry.getValue().get(0).getDmsCode()));
-            mappedSapCodes .add(entry.getKey());
+            mappedSapCodes.add(entry.getKey());
         }
 
         for (String sapCode : sapCodes) {
-            if (!mappedSapCodes .contains(sapCode)) {
+            if (!mappedSapCodes.contains(sapCode)) {
                 issues.add(new MappingIssue(
                         Side.SAP,
                         sapCode,

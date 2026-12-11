@@ -3,6 +3,7 @@ package com.example.sapdms.service;
 import com.example.sapdms.entity.DmsObject;
 import com.example.sapdms.entity.SapObject;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -16,6 +17,7 @@ class CsvServiceTest {
     private final Path pathToDms = Path.of("src/test/resources/static/dms_objects.csv");
 
     @Test
+    @DisplayName("When correct sap_objects.csv provided should return correct List")
     void readSapObjects() throws IOException {
         //given
         int expectedSize = 80;
@@ -30,6 +32,7 @@ class CsvServiceTest {
     }
 
     @Test
+    @DisplayName("When correct sap_objects.csv provided should return correct List")
     void readDmsObjects() throws IOException {
         //given
         int expectedSize = 80;

@@ -1,0 +1,18 @@
+DICTIONARY;SOURCE_CODE;TARGET_CODE;DESCRIPTION
+OUTAGE_TYPE;01;EMERGENCY;Аварійне відключення
+OUTAGE_TYPE;02;PLANNED;Планове відключення
+OUTAGE_TYPE;03;SCHEDULED;Відключення за графіком (ГПВ)
+STATUS;NEW;OPEN;Створено
+STATUS;INPR;IN_PROGRESS;В роботі
+STATUS;DONE;CLOSED;Завершено
+STATUS;CANC;CANCELLED;Скасовано
+REASON;R01;OVERLOAD;Перевантаження
+REASON;R02;CABLE_DAMAGE;Пошкодження кабельної лінії
+REASON;R03;OVERHEAD_LINE_DAMAGE;Пошкодження повітряної лінії
+REASON;R04;TRANSFORMER_FAULT;Несправність трансформатора
+REASON;R05;WEATHER;Погодні умови
+REASON;R06;THIRD_PARTY;Дії третіх осіб
+REASON;R07;EQUIPMENT_WEAR;Знос обладнання
+REASON;R08;PROTECTION_TRIP;Спрацювання захисту
+REASON;R09;EXTERNAL_IMPACT;Зовнішній вплив
+REASON;R10;UNKNOWN_CAUSE;Причина не встановлена
