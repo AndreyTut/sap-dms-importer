@@ -1,5 +1,6 @@
 package com.example.sapdms.service;
 
+import com.example.sapdms.dto.CodeMappingCsvRecord;
 import com.example.sapdms.dto.OutageCsvRecord;
 import com.example.sapdms.entity.DmsObject;
 import com.example.sapdms.entity.SapObject;
@@ -50,6 +51,16 @@ public class CsvService {
                         record.get("CUSTOMERS"),
                         record.get("COMMENT"),
                         record.get("CHANGED_AT")
+                )
+        );
+    }
+
+    public List<CodeMappingCsvRecord> readCodeMappings(Path path) throws IOException {
+        return readCsv(path, record -> new CodeMappingCsvRecord(
+                        record.get("DICTIONARY"),
+                        record.get("SOURCE_CODE"),
+                        record.get("TARGET_CODE"),
+                        record.get("DESCRIPTION")
                 )
         );
     }
