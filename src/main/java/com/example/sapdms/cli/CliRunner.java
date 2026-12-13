@@ -1,20 +1,25 @@
 package com.example.sapdms.cli;
 
 import com.example.sapdms.service.MappingService;
+import com.example.sapdms.service.OutageImportService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Path;
-import java.util.List;
 
 @Component
 public class CliRunner implements CommandLineRunner {
 
 
     private final MappingService mappingService;
+    private final OutageImportService outageImportService;
 
-    public CliRunner(MappingService mappingService) {
+    public CliRunner(
+            MappingService mappingService,
+            OutageImportService outageImportService
+    ) {
         this.mappingService = mappingService;
+        this.outageImportService = outageImportService;
     }
 
 
@@ -36,10 +41,10 @@ public class CliRunner implements CommandLineRunner {
             }
 
             case "outages" -> {
-                // TODO: implement outage import
-                throw new UnsupportedOperationException(
-                        "Outage import is not implemented yet"
-                );
+                if (args.length < 2) {
+                    throw new IllegalStateException("outages.csv path required");
+                }
+                outageImportService.importOutages(Path.of(args[1]));
             }
 
             case "serve" -> {
