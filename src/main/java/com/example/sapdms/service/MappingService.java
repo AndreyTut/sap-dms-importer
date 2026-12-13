@@ -1,9 +1,13 @@
 package com.example.sapdms.service;
 
+import com.example.sapdms.dto.DmsCode;
+import com.example.sapdms.dto.MappingResponse;
 import com.example.sapdms.entity.DmsObject;
 import com.example.sapdms.entity.MappingIssue;
 import com.example.sapdms.entity.ObjectMapping;
 import com.example.sapdms.entity.SapObject;
+import com.example.sapdms.exceptions.IncorrectDmsCodeException;
+import com.example.sapdms.exceptions.SapNotFoundException;
 import com.example.sapdms.model.MappingIssueCode;
 import com.example.sapdms.model.Side;
 import com.example.sapdms.repository.DmsObjectRepository;
@@ -116,5 +120,30 @@ public class MappingService {
         }
         objectMappingRepository.saveAll(mappings);
         mappingIssueRepository.saveAll(issues);
+    }
+
+    @Transactional
+    public MappingResponse updateOrCreateMapping(String sapCode, DmsCode dmsCode) {
+
+        if (dmsCode.dmsCode() == null || dmsCode.dmsCode().isBlank()) {
+            throw new IncorrectDmsCodeException(dmsCode.dmsCode());
+        }
+
+        if (!sapObjectRepository.existsById(sapCode)) {
+            throw new SapNotFoundException(sapCode);
+        }
+
+
+        ObjectMapping mapping = objectMappingRepository.findById(sapCode)
+                .orElseGet(ObjectMapping::new);
+        mapping.setSapCode(sapCode);
+        mapping.setDmsCode(dmsCode.dmsCode());
+
+        ObjectMapping saved = objectMappingRepository.save(mapping);
+
+        return new MappingResponse(
+                saved.getSapCode(),
+                saved.getDmsCode()
+        );
     }
 }
